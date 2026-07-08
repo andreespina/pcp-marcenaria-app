@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+/* Inicialização do Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* IMPORTANTE: Estilos estruturais para o Modal (Overlay) flutuar na tela */
+@import '@angular/cdk/overlay-prebuilt.css';
+
+/* Configuração básica para o corpo da página */
+html, body {
+  height: 100%;
+  margin: 0;
+  /* Define uma cor de fundo padrão para evitar bordas brancas */
+  background-color: #f9fafb; /* gray-50 do Tailwind */
+}
+
+/* Se o seu sistema for usar "Dark Mode" (Modo Escuro) no futuro */
+body {
+  @apply transition-colors duration-300;
+}
