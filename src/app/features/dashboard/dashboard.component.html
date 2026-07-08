@@ -1,195 +1,86 @@
-<div class="p-6 bg-gray-50 dark:bg-gray-900 min-h-screen">
+<div class="p-6 bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors duration-300">
   <app-header pageTitle="PCP" pageSubtitle="SBG Móveis & Design"></app-header>
   
   <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
     
-    <div class="lg:col-span-3 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-5">
+   <div class="lg:col-span-3 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-5 transition-colors">
       <div class="flex justify-between items-center mb-4">
         <h2 class="text-lg font-bold text-[#1e3a8a] dark:text-blue-400">Resumo da Produção</h2>
-        <button (click)="abrirModalNovo()" class="bg-[#1e3a8a] hover:bg-blue-800 text-white px-4 py-2 rounded text-sm font-bold transition-colors shadow-sm">
+        <button (click)="abrirModalNovo()" class="bg-[#1e3a8a] hover:bg-blue-800 text-white px-4 py-2 rounded text-sm font-bold shadow-sm transition-colors">
           + PROJETO
         </button>
       </div>
       
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <div class="bg-gray-50 p-3 rounded border border-gray-200">
-          <div class="text-gray-500 text-xs font-bold uppercase">Desenv. PCP</div>
-          <div class="text-2xl font-black text-[#1e3a8a]">{{ desenvolvimento().length }}</div>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded border border-gray-200 dark:border-gray-600">
+          <div class="text-gray-600 dark:text-gray-400 text-xs font-bold uppercase">Desenv. PCP</div>
+          <div class="text-2xl font-black text-[#1e3a8a] dark:text-blue-300">{{ desenvolvimento().length }}</div>
         </div>
-        <div class="bg-blue-50 p-3 rounded border border-blue-100">
-          <div class="text-blue-600 text-xs font-bold uppercase">Produção</div>
-          <div class="text-2xl font-black text-blue-700">{{ producao().length }}</div>
+        <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded border border-blue-100 dark:border-blue-800">
+          <div class="text-blue-600 dark:text-blue-400 text-xs font-bold uppercase">Produção</div>
+          <div class="text-2xl font-black text-blue-700 dark:text-blue-300">{{ producao().length }}</div>
         </div>
-        <div class="bg-indigo-50 p-3 rounded border border-indigo-100">
-          <div class="text-indigo-600 text-xs font-bold uppercase">Expedição</div>
-          <div class="text-2xl font-black text-indigo-700">{{ expedicao().length }}</div>
+        <div class="bg-indigo-50 dark:bg-indigo-900/20 p-3 rounded border border-indigo-100 dark:border-indigo-800">
+          <div class="text-indigo-600 dark:text-indigo-400 text-xs font-bold uppercase">Expedição</div>
+          <div class="text-2xl font-black text-indigo-700 dark:text-indigo-300">{{ expedicao().length }}</div>
         </div>
-        <div class="bg-emerald-50 p-3 rounded border border-emerald-100">
-          <div class="text-emerald-600 text-xs font-bold uppercase">Instalação</div>
-          <div class="text-2xl font-black text-emerald-700">{{ instalacao().length }}</div>
+        <div class="bg-emerald-50 dark:bg-emerald-900/20 p-3 rounded border border-emerald-100 dark:border-emerald-800">
+          <div class="text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase">Instalação</div>
+          <div class="text-2xl font-black text-emerald-700 dark:text-emerald-300">{{ instalacao().length }}</div>
         </div>
       </div>
     </div>
 
-    <div class="lg:col-span-1 flex flex-col space-y-6">
-      <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
-        <h2 class="text-lg font-bold text-red-600 mb-4">Próximas Entregas</h2>
-        <ul class="space-y-3">
-          @for (entrega of proximasEntregas(); track entrega.id) {
-            <li class="flex justify-between items-center border-b border-gray-100 pb-2">
-              <div>
-                <p class="font-bold text-sm text-gray-800 uppercase">{{ entrega.cliente }}</p>
-                <p class="text-[11px] font-semibold text-gray-500 uppercase">{{ entrega.status }}</p>
-              </div>
-              <span class="text-sm font-bold text-red-600 bg-red-50 px-2 py-1 rounded">
-                {{ entrega.data_limite | date:'dd/MM/yyyy' }}
-              </span>
-            </li>
-          } @empty {
-            <p class="text-sm text-gray-500 italic mt-2">Nenhuma entrega em fluxo.</p>
-          }
-        </ul>
-      </div>
+    <!-- Próximas Entregas -->
+    <div class="lg:col-span-1 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-5 transition-colors">
+      <h2 class="text-lg font-bold text-red-600 dark:text-red-400 mb-4">Próximas Entregas</h2>
+      <ul class="space-y-3">
+        @for (entrega of proximasEntregas(); track entrega.id) {
+          <li class="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-2">
+            <div>
+              <p class="font-bold text-sm text-gray-800 dark:text-gray-200 uppercase">{{ entrega.cliente }}</p>
+              <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase">{{ entrega.status }}</p>
+            </div>
+            <span class="text-sm font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 px-2 py-1 rounded">
+              {{ entrega.data_limite | date:'dd/MM/yyyy' }}
+            </span>
+          </li>
+        } @empty {
+          <p class="text-sm text-gray-500 dark:text-gray-400 italic mt-2">Nenhuma entrega em fluxo.</p>
+        }
+      </ul>
     </div>
-
   </div>
 
+  <!-- KANBAN BOARD -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 h-[600px]" cdkDropListGroup>
     
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 p-3 flex flex-col h-full">
-      <h2 class="text-sm font-bold uppercase tracking-wider border-b-2 border-gray-500 pb-2 mb-3 dark:text-white">DESENV. PCP</h2>
-      <div 
-        cdkDropList
-        [cdkDropListData]="desenvolvimento()"
-        (cdkDropListDropped)="drop($event, 'desenvolvimento')"
-        class="kanban-column flex-1 overflow-y-auto space-y-2 pr-1 min-h-[100px]">
+    <!-- Colunas 1 a 5 -->
+    @for (col of [{id: 'desenvolvimento', title: 'DESENV. PCP', border: 'border-gray-500'}, {id: 'producao', title: 'PRODUÇÃO', border: 'border-blue-500'}, {id: 'expedicao', title: 'EXPEDIÇÃO', border: 'border-indigo-500'}, {id: 'instalacao', title: 'INSTALAÇÃO', border: 'border-emerald-500'}, {id: 'atrasou', title: 'OBRA ATRASOU', border: 'border-red-500'}]; track col.id) {
+      <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-3 flex flex-col h-full transition-colors">
+        <h2 class="text-sm font-bold uppercase tracking-wider border-b-2 {{col.border}} pb-2 mb-3 dark:text-white">{{ col.title }}</h2>
         
-        @for (p of desenvolvimento(); track p.id) {
-          <div cdkDrag class="bg-gray-50 border border-gray-200 p-3 rounded shadow-sm cursor-grab">
-            <div class="flex justify-between items-start mb-1">
-              <div class="flex items-center w-full justify-end">
-                <button (click)="abrirModalEditar(p)" class="text-gray-400 hover:text-blue-600 text-xs px-1" title="Editar Projeto">&#9998;</button>
-                @if (isAdmin()) {
-                <button (click)="deletarProjeto(p.id)" class="text-gray-400 hover:text-red-600 text-sm px-1" title="Apagar">&times;</button>
-                }
-              </div>
-            </div>
-            <p class="font-bold text-gray-800 uppercase text-xs mt-1">{{ p.cliente }}</p>
-            @if (p.observacao) {
-              <p class="text-[10px] mt-1 italic text-amber-600">Obs: {{ p.observacao }}</p>
-            }
-          </div>
-        }
-      </div>
-    </div>
-
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 p-3 flex flex-col h-full">
-      <h2 class="text-sm font-bold uppercase tracking-wider border-b-2 border-gray-500 pb-2 mb-3 dark:text-white">PRODUÇÃO</h2>
-      
-      <div 
-        cdkDropList
-        [cdkDropListData]="producao()"
-        (cdkDropListDropped)="drop($event, 'producao')"
-        class="kanban-column flex-1 overflow-y-auto space-y-2 pr-1 min-h-[100px]">
-        
-        @for (p of producao(); track p.id) {
-          <div cdkDrag class="bg-gray-50 border border-gray-200 p-3 rounded shadow-sm cursor-grab">
-            <div class="flex justify-between items-start mb-1">
-              <div class="flex items-center w-full justify-end">
-               <button (click)="abrirModalEditar(p)" class="text-gray-400 hover:text-blue-600 text-xs px-1" title="Editar Projeto">&#9998;</button>
-                @if (isAdmin()) {
-               <button (click)="deletarProjeto(p.id)" class="text-gray-400 hover:text-red-600 text-sm px-1" title="Apagar">&times;</button>
-                }
-              </div>
-            </div>
-            <p class="font-bold text-gray-800 uppercase text-xs mt-1">{{ p.cliente }}</p>
-          </div>
-        }
-      </div>
-    </div>
-
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 p-3 flex flex-col h-full">
-      <h2 class="text-sm font-bold uppercase tracking-wider border-b-2 border-gray-500 pb-2 mb-3 dark:text-white">EXPEDIÇÃO</h2>
-      
-      <div 
-        cdkDropList
-        [cdkDropListData]="expedicao()"
-        (cdkDropListDropped)="drop($event, 'expedicao')"
-        class="kanban-column flex-1 overflow-y-auto space-y-2 pr-1 min-h-[100px]">
-        
-        @for (p of expedicao(); track p.id) {
-          <div cdkDrag class="bg-gray-50 border border-gray-200 p-3 rounded shadow-sm cursor-grab">
-            <div class="flex justify-between items-start mb-1">
-              <div class="flex items-center w-full justify-end">
-               <button (click)="abrirModalEditar(p)" class="text-gray-400 hover:text-blue-600 text-xs px-1" title="Editar Projeto">&#9998;</button>
-                @if (isAdmin()) {
-                <button (click)="deletarProjeto(p.id)" class="text-gray-400 hover:text-red-600 text-sm px-1" title="Apagar">&times;</button>
-              }
-              </div>
-            </div>
-            <span class="text-[10px] font-semibold text-gray-500">Entrega: {{ p.data_limite | date:'dd/MM/yyyy' }}</span>
-            <p class="font-bold text-gray-800 uppercase text-xs mt-1">{{ p.cliente }}</p>
-          </div>
-        }
-      </div>
-    </div>
-
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 p-3 flex flex-col h-full">
-      <h2 class="text-sm font-bold uppercase tracking-wider border-b-2 border-gray-500 pb-2 mb-3 dark:text-white">INSTALAÇÃO</h2>
-      
-      <div 
-        cdkDropList
-        [cdkDropListData]="instalacao()"
-        (cdkDropListDropped)="drop($event, 'instalacao')"
-        class="kanban-column flex-1 overflow-y-auto space-y-2 pr-1 min-h-[100px]">
-        
-        @for (p of instalacao(); track p.id) {
-          <div cdkDrag class="bg-gray-50 border border-gray-200 p-3 rounded shadow-sm cursor-grab">
-            <div class="flex justify-between items-start mb-1">
-              <div class="flex items-center w-full justify-end gap-2">
-                <button class="text-amber-500 hover:text-amber-600 text-xs px-1" title="Abrir Chamado">
-                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                </button>
-               <button (click)="abrirModalEditar(p)" class="text-gray-400 hover:text-blue-600 text-xs px-1" title="Editar Projeto">&#9998;</button>
+        <div cdkDropList [cdkDropListData]="col.id === 'desenvolvimento' ? desenvolvimento() : col.id === 'producao' ? producao() : col.id === 'expedicao' ? expedicao() : col.id === 'instalacao' ? instalacao() : atrasou()" (cdkDropListDropped)="drop($event, col.id)" class="kanban-column flex-1 overflow-y-auto space-y-2 pr-1 min-h-[100px]">
+          
+          @for (p of (col.id === 'desenvolvimento' ? desenvolvimento() : col.id === 'producao' ? producao() : col.id === 'expedicao' ? expedicao() : col.id === 'instalacao' ? instalacao() : atrasou()); track p.id) {
+            <div cdkDrag class="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 p-3 rounded shadow-sm cursor-grab">
+              <div class="flex justify-between items-start mb-1">
+                <div class="flex items-center w-full justify-end gap-2">
+                  <button (click)="abrirModalEditar(p)" class="text-gray-400 dark:text-gray-400 hover:text-blue-600 text-xs px-1" title="Editar">&#9998;</button>
                   @if (isAdmin()) {
-                <button (click)="deletarProjeto(p.id)" class="text-gray-400 hover:text-red-600 text-sm px-1" title="Apagar">&times;</button>
-                }
-              </div>
-            </div>
-            <span class="text-[10px] font-semibold text-gray-500">Finalização: {{ p.data_limite | date:'dd/MM/yyyy' }}</span>
-            <p class="font-bold text-gray-800 uppercase text-xs mt-1">{{ p.cliente }}</p>
-          </div>
-        }
-      </div>
-    </div>
-
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 p-3 flex flex-col h-full">
-      <h2 class="text-sm font-bold uppercase tracking-wider border-b-2 border-red-500 pb-2 mb-3 text-red-700">OBRA ATRASOU</h2>
-      
-      <div 
-        cdkDropList
-        [cdkDropListData]="atrasou()"
-        (cdkDropListDropped)="drop($event, 'atrasou')"
-        class="kanban-column flex-1 overflow-y-auto space-y-2 pr-1 min-h-[100px]">
-        
-        @for (p of atrasou(); track p.id) {
-          <div cdkDrag class="bg-red-50 border border-red-200 p-3 rounded shadow-sm cursor-grab">
-            <div class="flex justify-between items-start mb-1">
-              <div class="flex items-center w-full justify-end">
-                <button (click)="abrirModalEditar(p)" class="text-gray-400 hover:text-blue-600 text-xs px-1" title="Editar Projeto">&#9998;</button>
-                  @if (isAdmin()) {
-                <button (click)="deletarProjeto(p.id)" class="text-gray-400 hover:text-red-600 text-sm px-1" title="Apagar">&times;</button>
+                    <button (click)="deletarProjeto(p.id)" class="text-gray-400 dark:text-gray-400 hover:text-red-600 text-sm px-1" title="Apagar">&times;</button>
                   }
+                </div>
               </div>
+              <p class="font-bold text-gray-800 dark:text-gray-200 uppercase text-xs mt-1">{{ p.cliente }}</p>
+              @if (p.observacao) {
+                <p class="text-[10px] mt-1 italic text-amber-600 dark:text-amber-400">Obs: {{ p.observacao }}</p>
+              }
             </div>
-            <p class="font-bold text-red-800 uppercase text-xs mt-1">{{ p.cliente }}</p>
-            @if (p.observacao) {
-              <p class="text-[10px] mt-1 italic text-red-600">Motivo: {{ p.observacao }}</p>
-            }
-          </div>
-        }
+          }
+        </div>
       </div>
-    </div>
-
+    }
   </div>
+  <app-footer></app-footer>
 </div>

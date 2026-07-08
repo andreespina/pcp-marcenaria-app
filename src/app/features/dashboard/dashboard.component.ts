@@ -7,11 +7,12 @@ import { Projeto, DashboardResumo } from '../../core/models/pcp.model';
 import { NovoProjetoModalComponent } from './modals/novo-projeto-modal.component';
 import { EditarProjetoModalComponent } from './modals/editar-projeto-modal.component';
 import { HeaderComponent } from '../../core/components/header/header.component';
+import { FooterComponent } from '../../core/components/footer/footer.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, DragDropModule, DialogModule,HeaderComponent],
+  imports: [CommonModule, DragDropModule, DialogModule,HeaderComponent, FooterComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
