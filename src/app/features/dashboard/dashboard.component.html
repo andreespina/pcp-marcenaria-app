@@ -64,19 +64,36 @@
           
           @for (p of (col.id === 'desenvolvimento' ? desenvolvimento() : col.id === 'producao' ? producao() : col.id === 'expedicao' ? expedicao() : col.id === 'instalacao' ? instalacao() : atrasou()); track p.id) {
             <div cdkDrag class="bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 p-3 rounded shadow-sm cursor-grab">
-              <div class="flex justify-between items-start mb-1">
-                <div class="flex items-center w-full justify-end gap-2">
-                  <button (click)="abrirModalEditar(p)" class="text-gray-400 dark:text-gray-400 hover:text-blue-600 text-xs px-1" title="Editar">&#9998;</button>
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-1.5 py-0.5 rounded">
+                  {{ p.codigo_cliente || 'CLI-' + p.id }}
+                </span>
+              <div class="flex items-center gap-1">
+                <button (click)="abrirModalEditar(p)" class="text-gray-400 hover:text-blue-600 transition-colors text-xs px-1" title="Editar">&#9998;</button>
                   @if (isAdmin()) {
-                    <button (click)="deletarProjeto(p.id)" class="text-gray-400 dark:text-gray-400 hover:text-red-600 text-sm px-1" title="Apagar">&times;</button>
-                  }
-                </div>
-              </div>
-              <p class="font-bold text-gray-800 dark:text-gray-200 uppercase text-xs mt-1">{{ p.cliente }}</p>
-              @if (p.observacao) {
-                <p class="text-[10px] mt-1 italic text-amber-600 dark:text-amber-400">Obs: {{ p.observacao }}</p>
-              }
-            </div>
+                <button (click)="deletarProjeto(p.id)" class="text-gray-400 hover:text-red-600 transition-colors text-sm px-1" title="Apagar">&times;</button>
+              } 
+          </div>
+    </div>
+
+  <p class="font-bold text-gray-800 dark:text-gray-100 uppercase text-xs">{{ p.cliente }}</p>
+  <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1">Entrega: {{ p.data_limite | date:'dd/MM/yyyy' }}</p>
+
+  <div class="mt-3 pt-2 border-t border-gray-200 dark:border-gray-600 text-[10px] grid grid-cols-1 gap-1">
+    <div class="flex justify-between"><span class="text-gray-500">Promob:</span> <span class="font-bold {{ p.promob === 'SIM' ? 'text-green-600' : 'text-yellow-600' }}">{{ p.promob }}</span></div>
+    <div class="flex justify-between"><span class="text-gray-500">Corte:</span> <span class="font-bold {{ p.corte_furacao === 'SIM' ? 'text-green-600' : 'text-yellow-600' }}">{{ p.corte_furacao }}</span></div>
+    <div class="flex justify-between"><span class="text-gray-500">Ferragens:</span> <span class="font-bold {{ p.lista_ferragens === 'SIM' ? 'text-green-600' : 'text-yellow-600' }}">{{ p.lista_ferragens }}</span></div>
+    <div class="flex justify-between"><span class="text-gray-500">Compras:</span> <span class="font-bold {{ p.lista_compras === 'SIM' ? 'text-green-600' : 'text-yellow-600' }}">{{ p.lista_compras }}</span></div>
+    <div class="flex justify-between"><span class="text-gray-500">Projeto Exec</span> <span class="font-bold {{ p.projeto_executivo === 'SIM' ? 'text-green-600' : 'text-yellow-600' }}">{{ p.projeto_executivo }}</span></div>
+  
+  </div>
+
+  @if (p.observacao) {
+    <p class="text-[10px] mt-2 italic text-amber-600 dark:text-amber-400 bg-white/50 dark:bg-gray-800/50 p-1 rounded">
+      Obs: {{ p.observacao }}
+    </p>
+  }
+</div>
           }
         </div>
       </div>

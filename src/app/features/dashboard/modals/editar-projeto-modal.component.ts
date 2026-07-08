@@ -16,8 +16,19 @@ export class EditarProjetoModalComponent {
   // Clonamos os dados para não alterar o ecrã principal antes de clicar em "Guardar"
   projetoEditado: Partial<Projeto> = {};
 
-  constructor(@Inject(DIALOG_DATA) public data: Projeto) {
-    // Recebe o projeto clicado e copia os valores para o nosso formulário
+  // Adicione dentro da classe EditarProjetoModalComponent
+getFieldValue(field: string): any {
+  return (this.projetoEditado as any)[field];
+}
+
+setFieldValue(field: string, value: any): void {
+  (this.projetoEditado as any)[field] = value;
+}
+
+// No arquivo editar-projeto-modal.component.ts
+constructor(@Inject(DIALOG_DATA) public data: Projeto) {
+    // O uso do spread operator {...data} já garante que todos os campos 
+    // (promob, corte_furacao, etc) sejam copiados para a edição.
     this.projetoEditado = { ...data };
   }
 

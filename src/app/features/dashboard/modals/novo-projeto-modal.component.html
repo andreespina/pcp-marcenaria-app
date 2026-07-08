@@ -1,39 +1,42 @@
-<div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-[600px] max-w-full p-6 border border-gray-200 dark:border-gray-700">
-  <div class="flex justify-between items-center mb-4 border-b dark:border-gray-700 pb-2">
-    <h3 class="text-lg font-bold text-[#1e3a8a] dark:text-blue-400">Cadastrar Novo Projeto</h3>
-    <button (click)="fechar()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-2xl font-bold">&times;</button>
+<div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-[800px] max-w-full p-6 border border-gray-200 dark:border-gray-700">
+  <div class="flex justify-between items-center mb-6 border-b dark:border-gray-700 pb-2">
+    <h3 class="text-xl font-black text-[#1e3a8a] dark:text-blue-400">Novo Projeto</h3>
+    <button (click)="fechar()" class="text-gray-400 hover:text-red-500 text-2xl font-bold">&times;</button>
   </div>
   
   <form (ngSubmit)="salvar()">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-      <div>
-        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Nome do Cliente</label>
-        <input type="text" name="cliente" [(ngModel)]="novoProjeto.cliente" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded focus:ring-2 focus:ring-blue-500 uppercase">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Nome do Cliente</label>
+          <input type="text" [(ngModel)]="novoProjeto.cliente" name="cliente" required class="w-full px-3 py-2 border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Data Limite</label>
+          <input type="date" [(ngModel)]="novoProjeto.data_limite" name="data_limite" required class="w-full px-3 py-2 border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+        </div>
       </div>
-      <div>
-        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Status Inicial</label>
-        <select name="status" [(ngModel)]="novoProjeto.status" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded focus:ring-2 focus:ring-blue-500">
-          <option value="desenvolvimento">DESENV. PCP</option>
-          <option value="producao">PRODUÇÃO</option>
-          <option value="expedicao">EXPEDIÇÃO</option>
-          <option value="instalacao">INSTALAÇÃO</option>
-        </select>
+
+      <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded border dark:border-gray-600">
+        <label class="block text-xs font-bold uppercase text-gray-500 mb-3">Checklist Inicial</label>
+        <div class="grid grid-cols-2 gap-3">
+          @for (item of ['promob', 'corte_furacao', 'lista_compras', 'lista_ferragens']; track item) {
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold capitalize dark:text-gray-300">{{ item.replace('_', ' ') }}</span>
+              <select [ngModel]="getFieldValue(item)" (ngModelChange)="setFieldValue(item, $event)" [name]="item" class="text-xs p-1 border rounded dark:bg-gray-800 dark:text-white">
+                <option value="PENDENTE">Pendente</option>
+                <option value="SIM">Sim</option>
+                <option value="NAO">Não</option>
+              </select>
+            </div>
+          }
+        </div>
       </div>
     </div>
 
-    <div class="mb-4">
-      <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Data Limite / Entrega do Projeto</label>
-      <input type="date" name="data_limite" [(ngModel)]="novoProjeto.data_limite" required class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded focus:ring-2 focus:ring-blue-500">
-    </div>
-
-    <div class="mb-6">
-      <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Observações</label>
-      <textarea name="observacao" [(ngModel)]="novoProjeto.observacao" rows="2" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded focus:ring-2 focus:ring-blue-500"></textarea>
-    </div>
-
-    <div class="flex justify-end space-x-3 border-t dark:border-gray-700 pt-4">
-      <button type="button" (click)="fechar()" class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition font-medium">Cancelar</button>
-      <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded font-bold transition shadow-sm">Cadastrar Projeto</button>
+    <div class="flex justify-end gap-3 border-t pt-4 dark:border-gray-700">
+      <button type="button" (click)="fechar()" class="px-6 py-2 border rounded font-bold text-gray-600 dark:text-gray-300">Cancelar</button>
+      <button type="submit" class="px-6 py-2 bg-[#1e3a8a] text-white rounded font-bold hover:bg-blue-800 transition">Criar Projeto</button>
     </div>
   </form>
 </div>

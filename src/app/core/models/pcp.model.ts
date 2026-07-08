@@ -2,7 +2,7 @@ export interface Projeto {
   id: number;
   cliente: string;
   codigo_cliente?: string;
-  status: 'instalacao' | 'expedicao' | 'producao' | 'desenvolvimento' | 'atrasou';
+  status: string;
   data_limite: string;
   observacao?: string;
   promob?: string;
@@ -11,6 +11,7 @@ export interface Projeto {
   lista_compras?: string;
   lista_ferragens?: string;
   checklist_respondido?: string;
+  checklist_link?: string;
   medicao_agendada?: string;
   medicao_data?: string;
   equipe_instalacao?: string;
